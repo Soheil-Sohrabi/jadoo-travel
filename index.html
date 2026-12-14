@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jadoo | Travel packages to London, Rome, Santorini and more</title>
+<link rel="icon" href="/favicon.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Jadoo plans city breaks and island trips: flights, hotels and local guides in one booking. Pick a destination, choose dates and see the price straight away.">
+<meta name="theme-color" content="#181e4b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Volkhov:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#181e4b;--ink:#14183e;--mut:#5e6282;--org:#df6951;--yel:#f1a501;--cream:#fff1da;--sky:#006380;--r:24px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+h1,h2,h3.serif{font-family:Volkhov,Georgia,serif;color:var(--navy)}
+.eyebrow{color:var(--org);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.eyebrow.c{text-align:center;color:var(--mut);text-transform:none;letter-spacing:0;font-size:17px}
+h2{font-size:clamp(34px,4.4vw,50px);line-height:1.15}
+h2.c{text-align:center}
+/* nav */
+.nav{position:absolute;top:0;left:0;right:0;z-index:20;padding:34px 0}
+.nav .wrap{display:flex;align-items:center;gap:36px}
+.logo{font-family:'Poppins';font-weight:600;font-size:34px;letter-spacing:-.04em;color:var(--navy);display:flex;align-items:center}
+.logo i{display:inline-block;width:.52em;height:.52em;border-radius:50%;background:var(--yel);margin:0 1px;transform:translateY(5px)}
+.links{display:flex;gap:44px;margin-left:auto;font-weight:500;font-size:16px}
+.links a{position:relative}
+.links a:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--org);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.links a:hover:after{transform:scaleX(1)}
+.btn-o{border:1px solid var(--navy);border-radius:6px;padding:8px 20px;font-weight:500;transition:background .2s,color .2s}
+.btn-o:hover{background:var(--navy);color:#fff}
+.lang{display:flex;gap:4px;align-items:center;font-weight:500}
+.menu{display:none;width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.08);margin-left:auto}
+.menu i{display:block;width:20px;height:2px;background:var(--navy);margin:5px auto;border-radius:2px;transition:transform .3s,opacity .3s}
+@media (max-width:980px){.links,.nav .btn-o,.lang{display:none}.menu{display:block}
+ .nav.open .links{display:flex;position:absolute;top:96px;left:24px;right:24px;flex-direction:column;gap:20px;background:#fff;padding:26px;border-radius:20px;box-shadow:0 30px 60px -20px rgba(24,30,75,.25)}
+ .nav.open .menu i:nth-child(1){transform:translateY(7px) rotate(45deg)}.nav.open .menu i:nth-child(2){opacity:0}.nav.open .menu i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:150px 0 70px;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-6%;top:-10%;width:52%;height:96%;background:var(--cream);border-radius:0 0 0 46% / 0 0 0 30%;z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(46px,6.2vw,84px);line-height:1.06;letter-spacing:-.03em;margin-top:22px}
+.hero h1 span{position:relative;white-space:nowrap}
+.hero h1 span svg{position:absolute;left:-2%;bottom:.02em;width:104%;height:.26em;z-index:-1}
+.hero h1 span path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.2s .6s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero p.lead{color:var(--mut);font-size:17px;line-height:1.8;margin-top:26px;max-width:480px}
+.acts{display:flex;align-items:center;gap:40px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--yel);color:#fff;padding:17px 26px;border-radius:10px;font-weight:500;font-size:17px;box-shadow:0 20px 35px -12px rgba(241,165,1,.6);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 26px 40px -14px rgba(241,165,1,.7)}
+.btn:active{transform:translateY(1px)}
+.play{display:flex;align-items:center;gap:20px;color:var(--mut);font-size:17px}
+.play b{width:52px;height:52px;border-radius:50%;background:var(--org);display:grid;place-items:center;box-shadow:0 14px 26px -8px rgba(223,105,81,.7);transition:transform .25s}
+.play:hover b{transform:scale(1.08)}
+.play svg{width:16px;fill:#fff;margin-left:3px}
+.photo{position:relative;justify-self:end;width:min(100%,520px)}
+.photo .frame{border-radius:240px 240px 40px 40px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 50px 80px -40px rgba(24,30,75,.5);transform:translateY(30px);opacity:0;animation:rise 1s .2s cubic-bezier(.2,.8,.2,1) forwards}
+.photo .frame img{width:100%;height:100%;object-fit:cover;object-position:55% 50%;transition:transform 1.2s}
+.photo:hover .frame img{transform:scale(1.04)}
+@keyframes rise{to{transform:none;opacity:1}}
+.plane{position:absolute;width:110px;color:var(--sky);animation:fly 6s ease-in-out infinite}
+.plane.p1{left:-60px;top:16%}.plane.p2{right:-30px;top:44%;width:80px;animation-delay:-3s}
+@keyframes fly{50%{transform:translate(10px,-14px) rotate(-3deg)}}
+.chip{position:absolute;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 30px 50px -20px rgba(24,30,75,.35);display:flex;gap:12px;align-items:center;font-size:14px;animation:bob 5s ease-in-out infinite}
+.chip b{display:block;color:var(--navy)}
+.chip small{color:var(--mut)}
+.chip.c1{left:-50px;bottom:14%}.chip.c2{right:-20px;top:8%;animation-delay:-2s}
+.dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (max-width:980px){.hero .wrap{grid-template-columns:1fr}.photo{justify-self:center;margin-top:30px}.hero:before{width:100%;height:55%;top:auto;bottom:0;right:0;border-radius:50% 50% 0 0/14% 14% 0 0}.chip.c1{left:0}.chip.c2{right:0}.plane.p1{left:0}}
+/* services */
+section.pad{padding:110px 0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px}
+.svc{position:relative;padding:46px 30px 40px;border-radius:36px;text-align:center;background:#fff;transition:box-shadow .35s,transform .35s}
+.svc:before{content:"";position:absolute;left:-26px;bottom:-26px;width:100px;height:100px;border-radius:30px 0 10px 0;background:var(--org);z-index:-1;opacity:0;transition:opacity .35s}
+.svc:hover{box-shadow:0 60px 80px -40px rgba(24,30,75,.22);transform:translateY(-6px)}
+.svc:hover:before{opacity:1}
+.svc .ico{width:84px;height:84px;margin:0 auto 26px;border-radius:24px;display:grid;place-items:center;font-size:36px}
+.svc h3{font-size:19px;color:#1e1d4c}
+.svc p{color:var(--mut);margin-top:14px;line-height:1.7;font-size:15px}
+@media (max-width:980px){.cards{grid-template-columns:1fr 1fr}}@media (max-width:560px){.cards{grid-template-columns:1fr}}
+/* destinations */
+.dhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:10px 18px;border-radius:30px;border:1px solid #e5e5ee;font-size:14px;font-weight:500;transition:all .2s}
+.tab:hover{border-color:var(--navy)}
+.tab[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dests{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:50px}
+.dest{border-radius:var(--r);background:#fff;box-shadow:0 40px 60px -40px rgba(24,30,75,.3);overflow:hidden;transition:transform .35s,box-shadow .35s;animation:fade .5s both}
+.dest:hover{transform:translateY(-8px);box-shadow:0 50px 70px -40px rgba(24,30,75,.4)}
+.dest .im{aspect-ratio:4/3.4;overflow:hidden;position:relative}
+.dest .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.dest:hover .im img{transform:scale(1.05)}
+.heart{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;transition:transform .2s}
+.heart:hover{transform:scale(1.1)}
+.heart svg{width:18px;fill:none;stroke:var(--org);stroke-width:2;transition:fill .2s}
+.heart[aria-pressed=true] svg{fill:var(--org)}
+.dest .bd{padding:22px 22px 26px}
+.row{display:flex;justify-content:space-between;color:var(--mut);font-weight:500}
+.row b{color:var(--navy)}
+.days{display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--mut);font-size:14px}
+.book-it{margin-top:18px;width:100%;padding:12px;border-radius:12px;background:#f7f7fb;font-weight:500;transition:background .2s,color .2s}
+.book-it:hover{background:var(--navy);color:#fff}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}}
+@media (max-width:980px){.dests{grid-template-columns:1fr 1fr}}@media (max-width:620px){.dests{grid-template-columns:1fr}}
+/* steps + planner */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.steps ol{list-style:none;padding:0;margin-top:40px;display:grid;gap:34px}
+.steps li{display:flex;gap:22px}
+.steps li .dot{width:48px;height:48px;flex:none;color:#fff;font-size:20px}
+.steps li b{color:var(--mut);font-size:16px}
+.steps li p{color:var(--mut);font-size:15px;line-height:1.6;margin-top:4px}
+.planner{background:#fff;border-radius:28px;padding:30px;box-shadow:0 60px 90px -40px rgba(24,30,75,.32);position:relative}
+.planner:before{content:"";position:absolute;inset:40px -30px -30px 40px;border-radius:50%;background:#59b1e6;filter:blur(90px);opacity:.25;z-index:-1}
+.planner h3{font-size:20px;color:var(--navy)}
+.f{display:grid;gap:6px;margin-top:16px;font-size:13px;color:var(--mut);font-weight:500}
+.f select,.f input{font:inherit;font-size:15px;color:var(--ink);padding:13px 14px;border-radius:12px;border:1px solid #e3e3ee;background:#fff;outline:none;transition:border-color .2s}
+.f select:focus,.f input:focus{border-color:var(--org)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cnt{display:flex;align-items:center;border:1px solid #e3e3ee;border-radius:12px;overflow:hidden}
+.cnt button{width:46px;height:46px;font-size:20px;transition:background .2s}.cnt button:hover{background:#f3f3f8}
+.cnt output{flex:1;text-align:center;font-size:15px;color:var(--ink)}
+.sum{margin-top:22px;padding:18px;border-radius:16px;background:var(--cream);display:flex;justify-content:space-between;align-items:center}
+.sum b{font-family:Volkhov;font-size:28px;color:var(--navy)}
+.sum small{display:block;color:var(--mut)}
+.prog{margin-top:14px;height:6px;border-radius:6px;background:#f0f0f5;overflow:hidden}.prog i{display:block;height:100%;background:#8a79df;width:0;transition:width .5s}
+.planner .btn{width:100%;justify-content:center;margin-top:18px}
+@media (max-width:980px){.steps{grid-template-columns:1fr}}
+/* testimonials */
+.tst{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.quote{position:relative;min-height:240px}
+.q{position:absolute;inset:0;background:#fff;border-radius:14px;padding:32px 34px;box-shadow:0 40px 60px -30px rgba(24,30,75,.25);transition:transform .5s,opacity .5s}
+.q p{color:var(--mut);line-height:1.8}
+.q b{display:block;margin-top:18px;color:var(--navy)}
+.q small{color:var(--mut)}
+.q.back{transform:translate(30px,40px);opacity:.5;z-index:-1}
+.q.gone{opacity:0;transform:translateY(-20px)}
+.arrows{display:flex;gap:14px;margin-top:30px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid #e3e3ee;font-size:20px;transition:all .2s}
+.arrows button:hover{background:var(--navy);color:#fff}
+@media (max-width:980px){.tst{grid-template-columns:1fr}.quote{min-height:300px}}
+/* subscribe */
+.sub{position:relative;background:#f3eefc;border-radius:120px 20px 20px 20px;padding:70px 30px;text-align:center;overflow:hidden}
+.sub h2{font-family:Poppins;font-weight:600;font-size:clamp(22px,2.6vw,33px);color:#5e6282;max-width:820px;margin:0 auto;line-height:1.6}
+.sub form{display:flex;gap:16px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+.sub input{font:inherit;padding:18px 22px;border-radius:10px;border:0;width:min(400px,100%);outline:none;box-shadow:0 10px 30px -18px rgba(24,30,75,.4)}
+.sub .btn{background:linear-gradient(90deg,#ff946d,#ff7d68);box-shadow:none}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:var(--navy);color:#fff;padding:14px 22px;border-radius:12px;transition:transform .4s;z-index:50}
+.toast.on{transform:translate(-50%,0)}
+footer{padding:80px 0 40px;color:var(--mut)}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer h4{color:var(--navy);margin-bottom:16px}
+footer a{display:block;margin:10px 0;transition:color .2s}footer a:hover{color:var(--org)}
+footer .cr{grid-column:1/-1;text-align:center;font-size:13px;margin-top:40px;line-height:1.7}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr 1fr}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.photo .frame{opacity:1;transform:none}.hero h1 span path{stroke-dashoffset:0}}
+</style>
+<link rel="canonical" href="https://jadoo-travel-soheil.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jadoo Travel">
+<meta property="og:title" content="Jadoo Travel | Website by Soheil Sohrabi">
+<meta property="og:description" content="Travel agency site built from my Figma design, with a working trip planner and live prices.">
+<meta property="og:url" content="https://jadoo-travel-soheil.netlify.app/">
+<meta property="og:image" content="https://soheilsohrabi.com/assets/og/jadoo-travel.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jadoo Travel website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jadoo Travel | Website by Soheil Sohrabi">
+<meta name="twitter:description" content="Travel agency site built from my Figma design, with a working trip planner and live prices.">
+<meta name="twitter:image" content="https://soheilsohrabi.com/assets/og/jadoo-travel.jpg">
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Jadoo home">Jad<i></i><i></i></a>
+  <nav class="links" aria-label="Main"><a href="#dest">Destinations</a><a href="#services">Hotels</a><a href="#plan">Flights</a><a href="#plan">Bookings</a><a href="#subscribe">Login</a></nav>
+  <a class="btn-o" href="#subscribe">Sign up</a><span class="lang">EN <svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" fill="none"/></svg></span>
+  <button class="menu" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Best destinations around the world</p>
+      <h1>Travel, <span>enjoy<svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 22 C120 10 260 8 395 16" stroke="#df6951" stroke-width="9" fill="none" stroke-linecap="round"/></svg></span> and live a new and full life</h1>
+      <p class="lead">Flights, hotels and a local guide in one booking. Tell us where you want to go and when, and we plan the rest of the trip around you.</p>
+      <div class="acts"><a class="btn" href="#dest">Find out more</a><a class="play" href="#plan"><b><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></b>Plan a trip</a></div>
+    </div>
+    <div class="photo">
+      <svg class="plane p1" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 40l40-6 30-26 10 2-16 24 30-4 8-8 6 1-6 14 2 4-44 6-20 14-8-2 10-14-40 6z" fill="currentColor" opacity=".9"/></svg>
+      <svg class="plane p2" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 40l40-6 30-26 10 2-16 24 30-4 8-8 6 1-6 14 2 4-44 6-20 14-8-2 10-14-40 6z" fill="currentColor" opacity=".7"/></svg>
+      <div class="frame"><img src="img/f61875977.webp" alt="A traveller with a suitcase looks out from an archway at a sunset sky" width="1400" height="1000" fetchpriority="high"></div>
+      <div class="chip c1"><span class="dot" style="background:#ffe6c4">&#9992;</span><span><b>Trip to Rome</b><small>40% booked · 24 people going</small></span></div>
+      <div class="chip c2"><span class="dot" style="background:#dff3e9">&#9733;</span><span><b>4.9 rating</b><small>from 2,300 travellers</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="services">
+  <div class="wrap reveal">
+    <p class="eyebrow c">Category</p>
+    <h2 class="c">We offer the best services</h2>
+    <div class="cards">
+      <article class="svc"><div class="ico" style="background:#fff1da">&#9728;</div><h3>Calculated weather</h3><p>We check the season and the forecast so you travel when the weather is at its best.</p></article>
+      <article class="svc"><div class="ico" style="background:#e6f4ff">&#9992;</div><h3>Best flights</h3><p>Direct flights where we can find them, at the price we see the day you book.</p></article>
+      <article class="svc"><div class="ico" style="background:#ffe8e3">&#127908;</div><h3>Local events</h3><p>Concerts, markets and festivals happening while you are there, added to your plan.</p></article>
+      <article class="svc"><div class="ico" style="background:#efeaff">&#9881;</div><h3>Customization</h3><p>Change hotels, add a day or swap a tour. One message to your planner and it is done.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="dest" style="padding-top:20px">
+  <div class="wrap">
+    <div class="dhead reveal"><div><p class="eyebrow" style="color:var(--mut);text-transform:none;letter-spacing:0">Top selling</p><h2>Top destinations</h2></div>
+      <div class="tabs" role="group" aria-label="Filter destinations"><button class="tab" aria-pressed="true" data-f="all">All</button><button class="tab" aria-pressed="false" data-f="city">City breaks</button><button class="tab" aria-pressed="false" data-f="island">Islands</button><button class="tab" aria-pressed="false" data-f="saved">Saved</button></div></div>
+    <div class="dests" id="dests"></div>
+  </div>
+</section>
+
+<section class="pad" id="plan">
+  <div class="wrap steps">
+    <div class="reveal">
+      <p class="eyebrow" style="color:var(--mut);text-transform:none;letter-spacing:0">Easy and fast</p>
+      <h2>Book your next trip in 3 easy steps</h2>
+      <ol>
+        <li><span class="dot" style="background:var(--yel)">&#10003;</span><div><b>Choose a destination</b><p>Pick from our top cities and islands, or ask us for somewhere new.</p></div></li>
+        <li><span class="dot" style="background:var(--org)">&#9993;</span><div><b>Pick your dates</b><p>Choose when you leave and how many nights; the price updates as you go.</p></div></li>
+        <li><span class="dot" style="background:var(--sky)">&#9992;</span><div><b>Reach the airport on the day</b><p>Your tickets, hotel and guide details arrive by email a week before.</p></div></li>
+      </ol>
+    </div>
+    <form class="planner reveal" id="planner" novalidate>
+      <h3>Plan your trip</h3>
+      <label class="f">Destination<select id="p-dest"></select></label>
+      <div class="two"><label class="f">Leaving on<input type="date" id="p-date" required></label><label class="f">Nights<select id="p-n"><option>3</option><option selected>5</option><option>7</option><option>10</option><option>14</option></select></label></div>
+      <div class="f">Travellers<div class="cnt"><button type="button" data-c="-1" aria-label="One traveller less">&minus;</button><output id="p-t">2</output><button type="button" data-c="1" aria-label="One traveller more">+</button></div></div>
+      <div class="sum"><div><small>Estimated total</small><b id="p-total">£0</b></div><small id="p-per" style="text-align:right"></small></div>
+      <div class="prog" aria-hidden="true"><i id="p-prog"></i></div>
+      <button class="btn" type="submit">Request this trip</button>
+    </form>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap tst">
+    <div class="reveal"><p class="eyebrow" style="color:var(--mut);text-transform:none;letter-spacing:0">Testimonials</p><h2>What people say about us</h2>
+      <div class="arrows"><button data-t="-1" aria-label="Previous review">&#8249;</button><button data-t="1" aria-label="Next review">&#8250;</button></div></div>
+    <div class="quote reveal" id="quote" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="pad" id="subscribe" style="padding-top:40px">
+  <div class="wrap"><div class="sub reveal">
+    <h2>Subscribe to get trip ideas, early prices and offers from our travel planners</h2>
+    <form id="subf"><label class="sr" for="em" style="position:absolute;left:-9999px">Your email</label><input id="em" type="email" placeholder="Your email" required><button class="btn" type="submit">Subscribe</button></form>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#top" style="margin:0">Jad<i></i><i></i></a><p style="margin-top:14px;line-height:1.7;max-width:260px">Book your trip in a minute and get full control for much longer.</p></div>
+  <div><h4>Company</h4><a href="#services">About</a><a href="#subscribe">Careers</a><a href="#subscribe">Mobile</a></div>
+  <div><h4>Contact</h4><a href="#subscribe">Help/FAQ</a><a href="#subscribe">Press</a><a href="#subscribe">Affiliates</a></div>
+  <div><h4>More</h4><a href="#plan">Airline fees</a><a href="#plan">Airline</a><a href="#plan">Low fare tips</a></div>
+  <p class="cr">Jadoo is a portfolio project designed and coded by <a href="https://soheilsohrabi.com" style="display:inline;color:var(--navy)">Soheil Sohrabi</a>. No trips are sold. Photos via Wikimedia Commons: Mantas Hesthaven, pan xiaozhen, Damir Bosnjak (CC0); Diego Delso, Ank Kumar, Zache (CC BY-SA 4.0); Skigo Wedding Stories (CC BY 4.0).</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const D=[
+ {id:'london',n:'London, UK',k:'city',img:'f136895845',p:620,d:'5 days trip',alt:'The Elizabeth Tower at night in London'},
+ {id:'rome',n:'Rome, Italy',k:'city',img:'f104960794',p:780,d:'6 days trip',alt:'The Colosseum in Rome on a spring day'},
+ {id:'santorini',n:'Santorini, Greece',k:'island',img:'f159090912',p:1150,d:'7 days trip',alt:'White houses and blue domes in Oia, Santorini'},
+ {id:'helsinki',n:'Helsinki, Finland',k:'city',img:'f80928044',p:690,d:'4 days trip',alt:'Helsinki Cathedral above its wide stone steps'},
+ {id:'athens',n:'Athens, Greece',k:'city',img:'f61842307',p:740,d:'5 days trip',alt:'A traveller in sunglasses crossing a street in Athens'},
+ {id:'europe',n:'Full Europe',k:'island',img:'f62298405',p:4200,d:'28 days trip',alt:'A packed leather suitcase with a map, sunglasses and shoes'}
+];
+const T=[
+ {q:'“Our planner found us a quiet hotel in Rome five minutes from the Colosseum and changed our flights when the airline cancelled. We didn\'t have to do a thing.”',n:'Mike Taylor',w:'Leeds, UK'},
+ {q:'“Santorini was perfect. The sunset dinner they booked was the best night of the trip, and the price was exactly what the site said.”',n:'Chris Thomas',w:'Toronto, Canada'},
+ {q:'“I booked London for my parents in ten minutes. They got every ticket a week early and a guide who spoke Persian.”',n:'Sara Ahmadi',w:'Coventry, UK'}
+];
+const saved=new Set(JSON.parse(localStorage.getItem('jadoo.saved')||'[]'));
+const $=s=>document.querySelector(s);
+const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+let filt='all';
+function render(){const list=D.filter(x=>filt==='all'||(filt==='saved'?saved.has(x.id):x.k===filt));
+ $('#dests').innerHTML=list.length?list.map((x,i)=>`<article class="dest" style="animation-delay:${i*70}ms"><div class="im"><img src="img/${x.img}.webp" alt="${x.alt}" loading="lazy"><button class="heart" data-h="${x.id}" aria-pressed="${saved.has(x.id)}" aria-label="Save ${x.n}">${heart}</button></div><div class="bd"><div class="row"><span>${x.n}</span><b>£${x.p.toLocaleString()}</b></div><div class="days">&#10148; ${x.d}</div><button class="book-it" data-b="${x.id}">Plan this trip</button></div></article>`).join(''):'<p style="color:var(--mut)">No saved trips yet. Tap the heart on a destination to save it.</p>'}
+render();
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{filt=t.dataset.f;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===t));render()});
+$('#dests').onclick=e=>{const h=e.target.closest('[data-h]');if(h){const id=h.dataset.h;saved.has(id)?saved.delete(id):saved.add(id);localStorage.setItem('jadoo.saved',JSON.stringify([...saved]));h.setAttribute('aria-pressed',saved.has(id));if(filt==='saved')render();return}
+ const b=e.target.closest('[data-b]');if(b){$('#p-dest').value=b.dataset.b;calc();$('#plan').scrollIntoView({behavior:'smooth'})}};
+// planner
+$('#p-dest').innerHTML=D.map(x=>`<option value="${x.id}">${x.n}</option>`).join('');
+const dt=$('#p-date'),tmr=new Date(Date.now()+14*864e5);dt.min=new Date().toISOString().slice(0,10);dt.value=tmr.toISOString().slice(0,10);
+let trav=2;
+function calc(){const x=D.find(d=>d.id===$('#p-dest').value),n=+$('#p-n').value,base=parseInt(x.d)||5;const per=Math.round(x.p/base*n*(n>=7?.92:1));
+ $('#p-t').textContent=trav;$('#p-total').textContent='£'+(per*trav).toLocaleString();$('#p-per').innerHTML=`£${per.toLocaleString()} per person<br>${n} nights, flights included`;
+ $('#p-prog').style.width=(33+(dt.value?33:0)+(trav?34:0))+'%'}
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{trav=Math.min(9,Math.max(1,trav+ +b.dataset.c));calc()});
+['#p-dest','#p-n','#p-date'].forEach(s=>$(s).onchange=calc);calc();
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200)}
+$('#planner').onsubmit=e=>{e.preventDefault();if(!dt.value){dt.focus();return}const x=D.find(d=>d.id===$('#p-dest').value);toast(`Request saved: ${x.n}, ${$('#p-n').value} nights for ${trav}. (Demo, nothing was sent.)`)};
+$('#subf').onsubmit=e=>{e.preventDefault();const i=$('#em');if(!i.checkValidity()){i.reportValidity();return}i.value='';toast('Thanks! You are on the list. (Demo, nothing was sent.)')};
+// testimonials
+let ti=0;function quote(){const a=T[ti],b=T[(ti+1)%T.length];$('#quote').innerHTML=`<div class="q"><p>${a.q}</p><b>${a.n}</b><small>${a.w}</small></div><div class="q back" aria-hidden="true"><p>${b.q}</p><b>${b.n}</b><small>${b.w}</small></div>`}
+quote();document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ti=(ti+ +b.dataset.t+T.length)%T.length;quote()});
+// nav
+const nav=$('#nav'),mb=nav.querySelector('.menu');mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};nav.querySelectorAll('.links a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
